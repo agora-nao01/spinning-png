@@ -13,11 +13,9 @@
     return;
   }
 
-  // Preserve a GitHub Pages repository base path, if present.
-  const basePath = location.pathname.endsWith("/")
-    ? location.pathname
-    : location.pathname.slice(0, location.pathname.lastIndexOf("/") + 1);
-  image.src = basePath + "images/" + encodeURIComponent(filename);
+  // Resolve relative to the app URL so this works both at a domain root
+  // and under a GitHub Pages repository subpath.
+  image.src = new URL("images/" + encodeURIComponent(filename), location.href).href;
   image.alt = filename;
 
   image.addEventListener("error", () => {
